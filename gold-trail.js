@@ -38,10 +38,10 @@
       s.width = S; s.height = S;
       const c = s.getContext('2d');
       const g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-      g.addColorStop(0, 'rgba(255,252,240,.95)');
-      g.addColorStop(0.16, rgba(color, 0.9));
-      g.addColorStop(0.42, rgba(color, 0.34));
-      g.addColorStop(0.72, rgba(color, 0.08));
+      g.addColorStop(0, 'rgba(255,253,244,1)');
+      g.addColorStop(0.2, rgba(color, 0.95));
+      g.addColorStop(0.46, rgba(color, 0.4));
+      g.addColorStop(0.75, rgba(color, 0.09));
       g.addColorStop(1, rgba(color, 0));
       c.fillStyle = g;
       c.beginPath();
@@ -60,7 +60,7 @@
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    maxParts = w < 760 ? 46 : 90;
+    maxParts = w < 760 ? 56 : 110;
   }
 
   function addParticle(x, y, vx, vy) {
@@ -71,10 +71,10 @@
       x: x + (Math.random() - 0.5) * 7,
       y: y + (Math.random() - 0.5) * 7,
       vx: vx * 0.12 + Math.cos(angle) * spread,
-      vy: vy * 0.12 + Math.sin(angle) * spread - 0.16,
-      r: 0.9 + Math.random() * 2.1,
+      vy: vy * 0.12 + Math.sin(angle) * spread - 0.15,
+      r: 1.0 + Math.random() * 2.2,
       life: 1,
-      decay: 0.010 + Math.random() * 0.010,
+      decay: 0.0068 + Math.random() * 0.0072,
       sprite: sprites[(Math.random() * sprites.length) | 0],
       tw: 0.7 + Math.random() * 1.1,
       phase: Math.random() * Math.PI * 2
@@ -98,8 +98,8 @@
       if (p.life <= 0) { parts.splice(i, 1); continue; }
 
       const shimmer = 0.72 + 0.28 * Math.sin(t * 0.0016 * p.tw + p.phase);
-      const alpha = Math.pow(p.life, 1.7) * shimmer * 0.55;
-      const size = p.r * (1 + (1 - p.life) * 2.6) * 6;
+      const alpha = Math.pow(p.life, 1.35) * shimmer * 0.82;
+      const size = p.r * (1 + (1 - p.life) * 2.0) * 7;
 
       ctx.globalAlpha = alpha > 1 ? 1 : alpha;
       ctx.drawImage(p.sprite, p.x - size / 2, p.y - size / 2, size, size);
@@ -127,7 +127,7 @@
       const dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < 1.5) return;
       /* 빠르게 움직여도 끊기지 않게 경로를 나눠 배치 */
-      const steps = Math.min(7, Math.max(1, Math.ceil(dist / 12)));
+      const steps = Math.min(9, Math.max(1, Math.ceil(dist / 9)));
       for (let i = 1; i <= steps; i++) {
         addParticle(last.x + (dx * i) / steps, last.y + (dy * i) / steps, dx / steps, dy / steps);
       }
