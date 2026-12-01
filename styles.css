@@ -483,7 +483,9 @@ html.js .reveal.is-in{opacity:1;transform:none}
   .brand__txt em{font-size:9px;letter-spacing:.12em}
   .topbar__cta{margin-left:auto;padding:8px 14px;font-size:12px}
   .btn--call{font-size:13px;padding:12px 18px}
-  .contact__item .copy{padding:10px 12px;min-height:44px;font-size:12px}
+  .contact__item{flex-wrap:wrap}
+  .contact__item .mail{flex:1 1 100%}
+  .contact__item .copy{flex:0 0 auto;margin-left:auto;padding:8px 14px;min-height:40px;font-size:11.5px}
   .footer__contact{font-size:11.5px;flex-wrap:wrap;gap:6px}
   .hero{padding-top:92px}
   .hero__facts li{padding-right:16px;margin-right:16px}
