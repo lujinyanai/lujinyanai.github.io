@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성주희 | 반도체 FAB 33년 · 강사 · 자문</title>
+<meta name="description" content="반도체 FAB 생산·운영 33년. 삼성전자 10년, 페어차일드 12년, 온세미 11년. 부천 온세미 8인치 FAB 건설부터 양산까지 생산관리 TFT 리더. 반도체 8대 공정·직무 교육, FAB 생산관리 자문, ISO·ESG 기준 점검, 제조 AI 현장 안착 자문.">
+<meta name="author" content="성주희">
+<meta name="theme-color" content="#04070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="성주희 | 반도체 FAB 33년 · 강사 · 자문">
+<meta property="og:description" content="33년 FAB 현장의 경험을 강의와 자문으로. 반도체 8대 공정 직무 교육 · FAB 생산관리 자문 · ISO·ESG 기준 점검 · 제조 AI 현장 안착.">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d18'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235fe3ff' stroke-width='1.4'/%3E%3Cpath d='M7 16h18M16 7v18' stroke='%235fe3ff' stroke-width='.7' opacity='.5'/%3E%3C/svg%3E">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--cyan"></div>
+  <div class="bg-glow bg-glow--gold"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__txt">성주희<em>반도체 FAB · 강사 · 자문</em></span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#capabilities">역량</a>
+      <a href="#career">경력</a>
+      <a href="#credentials">자격·수상</a>
+      <a href="#approach">진행</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="#contact">강의·자문 문의</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="top">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="dot"></span>반도체 FAB 생산·운영 33년</p>
+      <h1 class="reveal" style="--d:.05s">
+        33년 FAB 현장<br>
+        <span class="hl">그 경험을 강의와 자문으로</span>
+      </h1>
+      <p class="hero__lead reveal" style="--d:.12s">
+        1990년부터 2023년까지 삼성전자·페어차일드·온세미에서 반도체 생산 라인을 운영했습니다.
+        지금은 그 현장 경험으로 신입·직무전환 교육과 생산관리 자문, ISO·ESG 기준 점검을 합니다.
+      </p>
+
+      <ul class="hero__facts reveal" style="--d:.18s">
+        <li><b>33년</b><span>반도체 FAB 생산·운영</span></li>
+        <li><b>8인치 FAB</b><span>건설 ~ 양산 (부천 온세미)</span></li>
+        <li><b>2015</b><span>국무총리 표창</span></li>
+      </ul>
+
+      <div class="hero__actions reveal" style="--d:.24s">
+        <a class="btn btn--primary" href="#capabilities">
+          네 가지 역량 보기
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#contact">강의·자문 문의</a>
+      </div>
+    </div>
+
+    <div class="hero__stage" id="stage">
+      <div class="stage__frame" id="stageFrame">
+        <canvas id="wafer-canvas" aria-label="회전하는 3D 실리콘 웨이퍼와 네 개의 역량 노드" role="img"></canvas>
+
+        <!-- WebGL이 없을 때 보이는 정적 그래픽 -->
+        <div class="wafer-fallback" aria-hidden="true"><span></span><i></i><b></b></div>
+
+        <!-- 3D 노드 라벨 (JS가 위치를 투영) -->
+        <div class="node-labels" id="nodeLabels">
+          <button class="node-label" type="button" data-node="0">
+            <span class="node-label__idx">01</span><span class="node-label__name">FAB 양산운영</span>
+          </button>
+          <button class="node-label" type="button" data-node="1">
+            <span class="node-label__idx">02</span><span class="node-label__name">공정·직무교육</span>
+          </button>
+          <button class="node-label" type="button" data-node="2">
+            <span class="node-label__idx">03</span><span class="node-label__name">ISO·ESG 기준</span>
+          </button>
+          <button class="node-label" type="button" data-node="3">
+            <span class="node-label__idx">04</span><span class="node-label__name">제조AI 현장안착</span>
+          </button>
+        </div>
+
+        <p class="stage__hint">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v6M10 3 7.6 5.6M10 3l2.4 2.6M4 11.5v3.2A2.3 2.3 0 0 0 6.3 17h7.4A2.3 2.3 0 0 0 16 14.7v-3.2"/></svg>
+          드래그로 회전 · 휠·두 손가락으로 확대
+        </p>
+        <div class="stage__corner stage__corner--tl" aria-hidden="true"></div>
+        <div class="stage__corner stage__corner--br" aria-hidden="true"></div>
+      </div>
+
+      <div class="stage__control">
+        <div class="tabs" role="tablist" aria-label="역량 선택">
+          <button class="tab" role="tab" type="button" data-cap="0" aria-selected="true" aria-controls="focus-card" id="tab-0">01 양산운영</button>
+          <button class="tab" role="tab" type="button" data-cap="1" aria-selected="false" aria-controls="focus-card" id="tab-1">02 직무교육</button>
+          <button class="tab" role="tab" type="button" data-cap="2" aria-selected="false" aria-controls="focus-card" id="tab-2">03 ISO·ESG</button>
+          <button class="tab" role="tab" type="button" data-cap="3" aria-selected="false" aria-controls="focus-card" id="tab-3">04 제조AI</button>
+        </div>
+
+        <div class="focus-card glass" id="focus-card" role="tabpanel" aria-labelledby="tab-0" aria-live="polite" tabindex="0">
+          <div class="focus-card__head">
+            <span class="focus-card__num" id="focus-num">01</span>
+            <h2 class="focus-card__title" id="focus-title">FAB 양산운영</h2>
+          </div>
+          <p class="focus-card__text" id="focus-text">
+            부천 온세미 8인치 FAB 건설부터 양산(월 8만 장 산출 기준)까지 생산관리 TFT 리더로 라인을 세우고 돌렸습니다.
+          </p>
+          <a class="focus-card__link" id="focus-link" href="#cap-0">자세히 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true"><span></span>SCROLL</div>
+</section>
+
+<!-- ============================= 01 역량 ============================= -->
+<section class="section" id="capabilities">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num reveal">01 <i></i> 역량</p>
+      <h2 class="sec-title reveal" style="--d:.05s">강의와 자문, 네 가지 영역</h2>
+      <p class="sec-lead reveal" style="--d:.1s">
+        라인을 운영해 본 사람의 언어로 설명합니다. 교육은 현장에서 바로 쓸 수 있게, 자문은 지금 라인에서 확인할 수 있는 것부터.
+      </p>
+    </header>
+
+    <div class="cap-grid">
+      <article class="cap glass reveal" id="cap-0" data-cap-card="0">
+        <div class="cap__top">
+          <span class="cap__num">01</span>
+          <span class="cap__tag">생산·운영</span>
+        </div>
+        <h3 class="cap__title">FAB 양산운영</h3>
+        <p class="cap__desc">라인을 세우고, 목표 산출까지 끌고 가는 일을 해 왔습니다.</p>
+        <ul class="cap__list">
+          <li>부천 온세미 8인치 FAB 건설~양산 구간 생산관리 TFT 리더</li>
+          <li>월 8만 장 산출 기준 라인 운영</li>
+          <li>라인 설립, Manual → Auto 자동화, Ramp-up</li>
+          <li>확산~EDS 전 공정 운영</li>
+        </ul>
+      </article>
+
+      <article class="cap glass reveal" id="cap-1" data-cap-card="1" style="--d:.06s">
+        <div class="cap__top">
+          <span class="cap__num">02</span>
+          <span class="cap__tag">교육</span>
+        </div>
+        <h3 class="cap__title">공정·직무교육</h3>
+        <p class="cap__desc">8대 공정을 현장 언어로 풀어, 라인에서 바로 쓸 수 있게 가르칩니다.</p>
+        <ul class="cap__list">
+          <li>반도체 8대 공정 흐름과 전·후공정 연결 구조</li>
+          <li>신입사원 · 마이스터고 졸업(예정)자 · 직무전환자 대상 설계</li>
+          <li>참여형 진행: 공정 퀴즈, 실습 키트, 라인 상황 사례</li>
+          <li>후공정·패키징(3D Packaging, HBM 등) 개요</li>
+        </ul>
+      </article>
+
+      <article class="cap glass reveal" id="cap-2" data-cap-card="2" style="--d:.12s">
+        <div class="cap__top">
+          <span class="cap__num">03</span>
+          <span class="cap__tag">기준·심사</span>
+        </div>
+        <h3 class="cap__title">ISO·ESG 기준 점검</h3>
+        <p class="cap__desc">기준을 아는 사람의 눈으로 문서와 현장 사이의 간극을 봅니다.</p>
+        <ul class="cap__list">
+          <li>ISO 9001(품질) · 14001(환경) · 45001(안전보건) 선임심사원</li>
+          <li>ESG 심사원</li>
+          <li>심사 기준 관점에서 문서·기록·현장 대응 정리</li>
+          <li>현장 운영 방식과 기준 요구사항의 차이 점검</li>
+        </ul>
+      </article>
+
+      <article class="cap glass reveal" id="cap-3" data-cap-card="3" style="--d:.18s">
+        <div class="cap__top">
+          <span class="cap__num">04</span>
+          <span class="cap__tag">자문</span>
+        </div>
+        <h3 class="cap__title">제조 AI 현장 안착</h3>
+        <p class="cap__desc">제조 AI가 FAB에서 실제로 쓰이도록, 현장 조건을 기준으로 검증합니다.</p>
+        <ul class="cap__list">
+          <li>현장 요구사항 정의: 설비·공정·작업자 동선의 실제 조건</li>
+          <li>적용 조건 점검: 원청 보안, 데이터 반출 제약, 알람 단순화</li>
+          <li>PoC 검증 기준과 현장 정착 단계 정리</li>
+          <li>33년 라인 운영 경험에 기반한 현장 관점 검토</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 02 경력 ============================= -->
+<section class="section section--alt" id="career">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num reveal">02 <i></i> 경력</p>
+      <h2 class="sec-title reveal" style="--d:.05s">33년, 라인 위에서</h2>
+      <p class="sec-lead reveal" style="--d:.1s">
+        1990년 11월부터 2023년 8월까지, 세 회사에서 반도체 생산을 맡았습니다.
+      </p>
+    </header>
+
+    <div class="career">
+      <ol class="timeline">
+        <li class="tl reveal">
+          <div class="tl__year">1990.11 – 2023.08</div>
+          <div class="tl__body">
+            <h3>반도체 FAB 생산·운영</h3>
+            <p>33년</p>
+          </div>
+        </li>
+        <li class="tl reveal" style="--d:.05s">
+          <div class="tl__year">삼성전자 · 10년</div>
+          <div class="tl__body">
+            <h3>생산 대리</h3>
+            <p>생산 라인 운영</p>
+          </div>
+        </li>
+        <li class="tl reveal" style="--d:.1s">
+          <div class="tl__year">페어차일드 · 12년</div>
+          <div class="tl__body">
+            <h3>생산팀 과장</h3>
+            <p>생산팀 운영</p>
+          </div>
+        </li>
+        <li class="tl reveal" style="--d:.15s">
+          <div class="tl__year">온세미 · 11년</div>
+          <div class="tl__body">
+            <h3>생산 파트장</h3>
+            <p>부천 8인치 FAB 생산관리</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="project glass reveal" style="--d:.12s">
+        <p class="project__label">주요 경력</p>
+        <h3 class="project__title">부천 온세미 8인치 FAB<br>건설부터 양산까지</h3>
+        <p class="project__desc">
+          생산관리 TFT 리더로 라인 설립과 자동화, Ramp-up을 거쳐
+          월 8만 장 산출 기준의 양산 운영까지 맡았습니다.
+          확산부터 EDS까지 전 공정을 현장에서 운영했습니다.
+        </p>
+        <ul class="project__facts">
+          <li><span>역할</span><b>생산관리 TFT 리더</b></li>
+          <li><span>범위</span><b>확산 ~ EDS 전 공정</b></li>
+          <li><span>기준</span><b>월 8만 장 산출</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 03 자격·수상 ============================= -->
+<section class="section" id="credentials">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num reveal">03 <i></i> 자격·수상</p>
+      <h2 class="sec-title reveal" style="--d:.05s">자격과 수상</h2>
+      <p class="sec-lead reveal" style="--d:.1s">현장 경험 위에 기준과 교육의 자격을 더했습니다.</p>
+    </header>
+
+    <ul class="cred-grid">
+      <li class="cred glass reveal">
+        <span class="cred__year">2015</span>
+        <h3>국무총리 표창</h3>
+        <p>반도체 산업 발전 공적</p>
+      </li>
+      <li class="cred glass reveal" style="--d:.05s">
+        <span class="cred__year">자격</span>
+        <h3>ISO 9001 · 14001 · 45001</h3>
+        <p>선임심사원 (품질·환경·안전보건)</p>
+      </li>
+      <li class="cred glass reveal" style="--d:.1s">
+        <span class="cred__year">자격</span>
+        <h3>ESG 심사원</h3>
+        <p>ESG 기준 검토</p>
+      </li>
+      <li class="cred glass reveal" style="--d:.15s">
+        <span class="cred__year">이수</span>
+        <h3>한양대학교 창업멘토양성과정</h3>
+        <p>창업 멘토링 과정 이수</p>
+      </li>
+      <li class="cred glass reveal" style="--d:.2s">
+        <span class="cred__year">자격</span>
+        <h3>채용전문 면접관</h3>
+        <p>채용 면접 역량</p>
+      </li>
+      <li class="cred glass reveal" style="--d:.25s">
+        <span class="cred__year">학위</span>
+        <h3>고려사이버대학교</h3>
+        <p>디지털경영학과 경영학사 (2008)</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================= 04 진행 ============================= -->
+<section class="section section--alt" id="approach">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num reveal">04 <i></i> 진행</p>
+      <h2 class="sec-title reveal" style="--d:.05s">이렇게 진행합니다</h2>
+      <p class="sec-lead reveal" style="--d:.1s">교육이든 자문이든, 현장에서 확인되는 것부터 시작합니다.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step glass reveal">
+        <span class="step__num">STEP 01</span>
+        <h3>진단</h3>
+        <p>교육은 대상과 수준, 자문은 라인과 지표를 먼저 확인합니다.</p>
+      </li>
+      <li class="step glass reveal" style="--d:.06s">
+        <span class="step__num">STEP 02</span>
+        <h3>설계</h3>
+        <p>과정·기간·교재, 자문 범위와 산출물을 합의해 정리합니다.</p>
+      </li>
+      <li class="step glass reveal" style="--d:.12s">
+        <span class="step__num">STEP 03</span>
+        <h3>실행과 정리</h3>
+        <p>강의를 진행하거나 현장을 점검하고, 결과를 문서로 남깁니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================= 05 문의 ============================= -->
+<section class="section section--contact" id="contact">
+  <div class="wrap">
+    <div class="contact glass reveal">
+      <div class="contact__copy">
+        <p class="sec-num">05 <i></i> 문의</p>
+        <h2 class="contact__title">강의·자문 문의</h2>
+        <p class="contact__text">
+          회사명과 과정(또는 자문 범위), 희망 일정을 적어 보내주시면 확인 후 회신드립니다.
+        </p>
+      </div>
+      <div class="contact__action">
+        <a class="mail" href="mailto:proalismart@gmail.com">
+          <span class="mail__label">이메일</span>
+          <span class="mail__addr">proalismart@gmail.com</span>
+        </a>
+        <button class="copy" type="button" id="copyMail" data-mail="proalismart@gmail.com">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.6"/><path d="M11 3H3.6A.6.6 0 0 0 3 3.6V11"/></svg>
+          <span>주소 복사</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__id">
+      <strong>성주희</strong>
+      <span>반도체 FAB 생산·운영 33년 · 강사 · 자문</span>
+    </div>
+    <p class="footer__meta">1990.11 – 2023.08 삼성전자 · 페어차일드 · 온세미</p>
+    <p class="footer__copy">© 2026 성주희</p>
+  </div>
+</footer>
+
+<script src="ui.js"></script>
+<script type="module" src="app.js"></script>
+<script>
+  // 모듈을 못 불러오는 환경(예: file:// 로 바로 열기)에서는 정적 그래픽으로 대체
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!document.body.classList.contains('has-3d')) document.body.classList.add('no-3d');
+    }, 6000);
+  });
+</script>
+</body>
+</html>
