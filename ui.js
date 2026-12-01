@@ -109,26 +109,23 @@
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- 메일 복사 ---------- */
-  const copyBtn = document.getElementById('copyMail');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      const mail = copyBtn.dataset.mail;
-      const label = copyBtn.querySelector('span');
+  /* ---------- 값 복사 (이메일·휴대폰) ---------- */
+  const copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
+  copyBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const value = btn.dataset.copy;
+      const label = btn.querySelector('span');
+      if (!value) return;
       function done() {
+        if (!label) return;
         const prev = label.textContent;
         label.textContent = '복사됨';
-        copyBtn.classList.add('is-done');
-        setTimeout(function () { label.textContent = prev; copyBtn.classList.remove('is-done'); }, 1800);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(mail).then(done, fallbackCopy);
-      } else {
-        fallbackCopy();
+        btn.classList.add('is-done');
+        setTimeout(function () { label.textContent = prev; btn.classList.remove('is-done'); }, 1800);
       }
       function fallbackCopy() {
         const ta = document.createElement('textarea');
-        ta.value = mail;
+        ta.value = value;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
@@ -137,6 +134,11 @@
         ta.remove();
         done();
       }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     });
-  }
+  });
 })();
