@@ -385,7 +385,7 @@ body.has-3d .wafer-fallback{display:none}
 /* contact */
 .section--contact{padding-bottom:clamp(60px,8vw,100px)}
 .contact{padding:clamp(28px,4.4vw,56px);border-radius:28px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(24px,4vw,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,380px);gap:clamp(24px,4vw,56px);
   align-items:center;overflow:hidden;
   background:
     radial-gradient(ellipse 60% 120% at 88% 0%,rgba(30,120,170,.28),transparent 62%),
@@ -400,9 +400,9 @@ body.has-3d .wafer-fallback{display:none}
   color:var(--ink-0);margin-bottom:12px;line-height:1.25}
 .contact__text{font-size:14.5px;line-height:1.78;color:var(--ink-1);max-width:46ch}
 .contact__action{display:flex;flex-direction:column;gap:12px;align-items:stretch}
-.contact__item{display:flex;gap:8px;align-items:stretch}
+.contact__item{display:flex;gap:8px;align-items:center}
 .contact__item .mail{flex:1 1 auto;min-width:0}
-.contact__item .copy{flex:0 0 auto;padding:0 16px}
+.contact__item .copy{flex:0 0 auto;padding:12px 14px;min-height:46px}
 .mail{display:flex;flex-direction:column;gap:4px;padding:18px 24px;border-radius:var(--r-md);
   border:1px solid var(--hair-2);background:rgba(9,17,29,.55);
   transition:border-color .25s,box-shadow .25s,transform .25s}
@@ -483,8 +483,7 @@ html.js .reveal.is-in{opacity:1;transform:none}
   .brand__txt em{font-size:9px;letter-spacing:.12em}
   .topbar__cta{margin-left:auto;padding:8px 14px;font-size:12px}
   .btn--call{font-size:13px;padding:12px 18px}
-  .contact__item{flex-direction:column}
-  .contact__item .copy{padding:10px 16px;align-self:flex-end}
+  .contact__item .copy{padding:10px 12px;min-height:44px;font-size:12px}
   .footer__contact{font-size:11.5px;flex-wrap:wrap;gap:6px}
   .hero{padding-top:92px}
   .hero__facts li{padding-right:16px;margin-right:16px}
