@@ -72,9 +72,9 @@
       y: y + (Math.random() - 0.5) * 7,
       vx: vx * 0.12 + Math.cos(angle) * spread,
       vy: vy * 0.12 + Math.sin(angle) * spread - 0.15,
-      r: 1.0 + Math.random() * 2.2,
+      r: 1.1 + Math.random() * 2.2,
       life: 1,
-      decay: 0.0068 + Math.random() * 0.0072,
+      decay: 0.0056 + Math.random() * 0.0064,
       sprite: sprites[(Math.random() * sprites.length) | 0],
       tw: 0.7 + Math.random() * 1.1,
       phase: Math.random() * Math.PI * 2
@@ -98,8 +98,8 @@
       if (p.life <= 0) { parts.splice(i, 1); continue; }
 
       const shimmer = 0.72 + 0.28 * Math.sin(t * 0.0016 * p.tw + p.phase);
-      const alpha = Math.pow(p.life, 1.35) * shimmer * 0.82;
-      const size = p.r * (1 + (1 - p.life) * 2.0) * 7;
+      const alpha = Math.pow(p.life, 1.25) * shimmer * 1.05;
+      const size = p.r * (1 + (1 - p.life) * 1.8) * 5.6;
 
       ctx.globalAlpha = alpha > 1 ? 1 : alpha;
       ctx.drawImage(p.sprite, p.x - size / 2, p.y - size / 2, size, size);
